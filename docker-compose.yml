@@ -1,0 +1,103 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: vacancy_db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init-db:/docker-entrypoint-initdb.d
+    networks:
+      - microservices_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  mysql_employer:
+    image: mysql:8.0
+    container_name: mysql_employer_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: employer_db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_employer_data:/var/lib/mysql
+      - ./init-db-employer:/docker-entrypoint-initdb.d
+    networks:
+      - microservices_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  microservicevacancy:
+    build:
+      context: ./MicroserviceVacancy
+      dockerfile: Dockerfile
+    container_name: microservice_vacancy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mysql;Database=vacancy_db;User=root;Password=root;CharSet=utf8mb4;DefaultCommandTimeout=60
+    ports:
+      - "5000:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - microservices_network
+    restart: unless-stopped
+
+  microserviceemployer:
+    build:
+      context: ./MicroserviceEmployer
+      dockerfile: Dockerfile
+    container_name: microservice_employer
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=mysql_employer;Database=employer_db;User=root;Password=root;CharSet=utf8mb4;DefaultCommandTimeout=60
+    ports:
+      - "5001:80"
+    depends_on:
+      mysql_employer:
+        condition: service_healthy
+    networks:
+      - microservices_network
+    restart: unless-stopped
+
+  microserviceagency:
+    build:
+      context: ./MicroserviceAgency
+      dockerfile: Dockerfile
+    container_name: microservice_agency
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Services__VacancyServiceUrl=http://microservicevacancy:80
+      - Services__EmployerServiceUrl=http://microserviceemployer:80
+    ports:
+      - "5002:80"
+    depends_on:
+      - microservicevacancy
+      - microserviceemployer
+    networks:
+      - microservices_network
+    restart: unless-stopped
+
+networks:
+  microservices_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  mysql_employer_data:
+

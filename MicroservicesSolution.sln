@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroserviceVacancy", "MicroserviceVacancy\MicroserviceVacancy.csproj", "{A7225A96-F685-4CC5-ADAC-F690F798500E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroserviceEmployer", "MicroserviceEmployer\MicroserviceEmployer.csproj", "{511B9518-AF9C-45A6-A802-81402F5A25DB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroserviceAgency", "MicroserviceAgency\MicroserviceAgency.csproj", "{6F51712E-DB3D-4703-A94B-B65937F295D1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A7225A96-F685-4CC5-ADAC-F690F798500E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7225A96-F685-4CC5-ADAC-F690F798500E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7225A96-F685-4CC5-ADAC-F690F798500E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7225A96-F685-4CC5-ADAC-F690F798500E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{511B9518-AF9C-45A6-A802-81402F5A25DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{511B9518-AF9C-45A6-A802-81402F5A25DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{511B9518-AF9C-45A6-A802-81402F5A25DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{511B9518-AF9C-45A6-A802-81402F5A25DB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F51712E-DB3D-4703-A94B-B65937F295D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F51712E-DB3D-4703-A94B-B65937F295D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F51712E-DB3D-4703-A94B-B65937F295D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F51712E-DB3D-4703-A94B-B65937F295D1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
