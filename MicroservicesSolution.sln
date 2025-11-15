@@ -9,6 +9,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroserviceEmployer", "Mic
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroserviceAgency", "MicroserviceAgency\MicroserviceAgency.csproj", "{6F51712E-DB3D-4703-A94B-B65937F295D1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KadrovoeAgentstvo.Tests", "KadrovoeAgentstvo.Tests\KadrovoeAgentstvo.Tests.csproj", "{FEDC96BB-3B0A-481C-9F8A-8FCAB6EAB7C4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KadrovoeAgentstvo.Core", "KadrovoeAgentstvo.Core\KadrovoeAgentstvo.Core.csproj", "{B5E29CE9-524D-45C4-9AFB-34E1AF3AC4DF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +34,13 @@ Global
 		{6F51712E-DB3D-4703-A94B-B65937F295D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6F51712E-DB3D-4703-A94B-B65937F295D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6F51712E-DB3D-4703-A94B-B65937F295D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FEDC96BB-3B0A-481C-9F8A-8FCAB6EAB7C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FEDC96BB-3B0A-481C-9F8A-8FCAB6EAB7C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FEDC96BB-3B0A-481C-9F8A-8FCAB6EAB7C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FEDC96BB-3B0A-481C-9F8A-8FCAB6EAB7C4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5E29CE9-524D-45C4-9AFB-34E1AF3AC4DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5E29CE9-524D-45C4-9AFB-34E1AF3AC4DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5E29CE9-524D-45C4-9AFB-34E1AF3AC4DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5E29CE9-524D-45C4-9AFB-34E1AF3AC4DF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
